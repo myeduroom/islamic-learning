@@ -150,7 +150,111 @@ footer {
     .section {
         padding: 40px 6%;
     }
+} 
+/* Islamic Quiz Design */
+
+.quiz-section {
+    background: #f0f5ef;
+    padding: 55px 7%;
+    text-align: center;
 }
+
+.quiz-section h2 {
+    color: #075c43;
+    font-size: 28px;
+}
+
+.quiz-box {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000012;
+    text-align: left;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #075c43;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.quiz-question {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #263b32;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7e2d9;
+    background: #f8faf7;
+    border-radius: 9px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: #e7f2e9;
+    border-color: #075c43;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-option.correct {
+    background: #d9f3df;
+    border-color: #238343;
+}
+
+.quiz-option.wrong {
+    background: #fce3e3;
+    border-color: #c63c3c;
+}
+
+.quiz-feedback {
+    margin-top: 18px;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+.quiz-button {
+    background: #075c43;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 16px;
+}
+
+.quiz-button:hover {
+    background: #064632;
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 20px;
+}
+
+.quiz-result h3 {
+    color: #075c43;
+    font-size: 26px;
+}
+
 </style>
 </head>
 
@@ -218,6 +322,35 @@ footer {
     </div>
 </section>
 
+<section class="quiz-section" id="quiz">
+
+    <h2>⭐ ഇസ്ലാമിക വിജ്ഞാന പരീക്ഷ</h2>
+    <p>ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി നിങ്ങളുടെ അറിവ് പരിശോധിക്കൂ.</p>
+
+    <div class="quiz-box" id="quizBox">
+
+        <div class="quiz-info">
+            <span id="questionNumber">ചോദ്യം 1 / 5</span>
+            <span id="score">മാർക്ക്: 0</span>
+        </div>
+
+        <h3 class="quiz-question" id="question">
+            ചോദ്യം ഇവിടെ കാണിക്കും.
+        </h3>
+
+        <div class="quiz-options" id="options"></div>
+
+        <div class="quiz-feedback" id="feedback"></div>
+
+        <button class="quiz-button" id="nextButton"
+                onclick="nextQuestion()" hidden>
+            അടുത്ത ചോദ്യം
+        </button>
+
+    </div>
+
+</section>
+
 <section class="section about" id="about">
     <h2>ഞങ്ങളെക്കുറിച്ച്</h2>
     <p>
@@ -231,6 +364,168 @@ footer {
     <p>അറിവ് നേടാം, ജീവിതം നന്നാക്കാം.</p>
     <p>© 2026 Islamic Learning. All Rights Reserved.</p>
 </footer>
+
+const quizQuestions = [
+    {
+        question: "ഖുർആനിലെ ആദ്യത്തെ സൂറത്ത് ഏതാണ്?",
+        answers: ["അൽ ബഖറ", "അൽ ഫാതിഹ", "അൽ ഇഖ്‌ലാസ്", "അന്നാസ്"],
+        correct: 1
+    },
+    {
+        question: "ആദ്യമായി അവതരിച്ച വഹ്‌യ് ഏത് സൂറത്തിലെ വചനങ്ങളാണ്?",
+        answers: ["സൂറത്തുൽ ഫാതിഹ", "സൂറത്തുൽ ബഖറ", "സൂറത്തുൽ അലഖ്", "സൂറത്തുൽ നാസ്"],
+        correct: 2
+    },
+    {
+        question: "വഹ്‌യ് എത്തിച്ചിരുന്ന മലക്ക് ആര്?",
+        answers: ["മീകാഈൽ (അ)", "ഇസ്റാഫീൽ (അ)", "മാലിക് (അ)", "ജിബ്‌രീൽ (അ)"],
+        correct: 3
+    },
+    {
+        question: "ഇസ്ലാമിന്റെ അടിസ്ഥാന സ്തംഭങ്ങൾ എത്രയാണ്?",
+        answers: ["മൂന്ന്", "നാല്", "അഞ്ച്", "ആറ്"],
+        correct: 2
+    },
+    {
+        question: "റമദാൻ മാസത്തിൽ മുസ്ലിംകൾ നിർവഹിക്കുന്ന പ്രധാന ആരാധന ഏതാണ്?",
+        answers: ["നോമ്പ്", "ഹജ്ജ്", "സകാത്ത് മാത്രം", "ഉംറ"],
+        correct: 0
+    }
+];
+
+let currentQuestion = 0;
+let totalScore = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+
+    const q = quizQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "ചോദ്യം " + (currentQuestion + 1) + " / " + quizQuestions.length;
+
+    document.getElementById("score").textContent =
+        "മാർക്ക്: " + totalScore;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextButton").hidden = true;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + answer;
+
+        button.addEventListener("click", () => checkAnswer(index));
+
+        options.appendChild(button);
+    });
+}
+
+function checkAnswer(selected) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = quizQuestions[currentQuestion];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === q.correct) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.correct) {
+            button.classList.add("wrong");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (selected === q.correct) {
+        totalScore++;
+        feedback.textContent = "ശരിയായ ഉത്തരം! മാഷാ അല്ലാഹ്! 🎉";
+        feedback.style.color = "#238343";
+    } else {
+        feedback.textContent =
+            "തെറ്റായ ഉത്തരം. ശരിയായ ഉത്തരം: " +
+            q.answers[q.correct];
+        feedback.style.color = "#c63c3c";
+    }
+
+    document.getElementById("score").textContent =
+        "മാർക്ക്: " + totalScore;
+
+    document.getElementById("nextButton").hidden = false;
+
+    if (currentQuestion === quizQuestions.length - 1) {
+        document.getElementById("nextButton").textContent =
+            "ഫലം കാണാം";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < quizQuestions.length) {
+        document.getElementById("nextButton").textContent =
+            "അടുത്ത ചോദ്യം";
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    const percentage = Math.round(
+        (totalScore / quizQuestions.length) * 100
+    );
+
+    document.getElementById("quizBox").innerHTML = `
+        <div class="quiz-result">
+            <h3>🌙 പരീക്ഷ പൂർത്തിയായി!</h3>
+            <h2>${totalScore} / ${quizQuestions.length}</h2>
+            <p>നിങ്ങളുടെ സ്കോർ: ${percentage}%</p>
+            <p>അൽഹംദുലില്ലാഹ്! അറിവ് നേടിക്കൊണ്ടിരിക്കുക.</p>
+            <button class="quiz-button" onclick="restartQuiz()">
+                വീണ്ടും പരീക്ഷ എഴുതാം
+            </button>
+        </div>
+    `;
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    totalScore = 0;
+    document.getElementById("quizBox").innerHTML = `
+        <div class="quiz-info">
+            <span id="questionNumber"></span>
+            <span id="score"></span>
+        </div>
+        <h3 class="quiz-question" id="question"></h3>
+        <div class="quiz-options" id="options"></div>
+        <div class="quiz-feedback" id="feedback"></div>
+        <button class="quiz-button" id="nextButton"
+                onclick="nextQuestion()" hidden>
+            അടുത്ത ചോദ്യം
+        </button>
+    `;
+    loadQuestion();
+}
+
+loadQuestion();
 
 </body>
 </html>
