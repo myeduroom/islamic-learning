@@ -2,123 +2,234 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Islamic Learning - ഇസ്ലാമിക പഠനം</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Learning | ഇസ്ലാമിക പഠനം</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f8f5;
-            color: #263b32;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        header {
-            background: #075c43;
-            color: white;
-            text-align: center;
-            padding: 35px 15px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8f2;
+    color: #263b32;
+    line-height: 1.7;
+}
 
-        header h1 {
-            font-size: 32px;
-        }
+header {
+    background: #075c43;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        nav {
-            background: #064632;
-            padding: 15px;
-            text-align: center;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-        }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
 
-        .hero {
-            text-align: center;
-            padding: 55px 20px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+}
 
-        .hero h2 {
-            color: #075c43;
-            font-size: 28px;
-        }
+nav a:hover {
+    color: #e8cf87;
+}
 
-        .cards {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 25px;
-        }
+.hero {
+    background: linear-gradient(135deg, #075c43, #13815c);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
 
-        .card {
-            background: white;
-            width: 250px;
-            padding: 25px;
-            text-align: center;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000012;
-        }
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
 
-        .card h3 {
-            color: #075c43;
-        }
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
 
-        footer {
-            background: #064632;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 30px;
-        }
-    </style>
+.hero a {
+    display: inline-block;
+    background: #e9ce83;
+    color: #173c2c;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #075c43;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #00000010;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .icon {
+    font-size: 38px;
+}
+
+.card h3 {
+    color: #075c43;
+    margin: 12px 0;
+}
+
+.card p {
+    color: #66756c;
+}
+
+.about {
+    background: #eaf2eb;
+}
+
+footer {
+    background: #064632;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .section {
+        padding: 40px 6%;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>🌙 Islamic Learning</h1>
-    <p>അറിവിലൂടെ ഇസ്ലാമിനെ അറിയാം</p>
+    <div class="logo">🌙 Islamic Learning</div>
+
+    <nav>
+        <a href="#">ഹോം</a>
+        <a href="#lessons">പാഠങ്ങൾ</a>
+        <a href="#about">ഞങ്ങളെക്കുറിച്ച്</a>
+    </nav>
 </header>
 
-<nav>
-    <a href="#">ഹോം</a>
-    <a href="#lessons">പാഠങ്ങൾ</a>
-    <a href="#about">ഞങ്ങളെക്കുറിച്ച്</a>
-</nav>
-
 <section class="hero">
-    <h2>അസ്സലാമു അലൈക്കും!</h2>
-    <p>ഇസ്ലാമിക വിജ്ഞാനം ലളിതമായി പഠിക്കാം.</p>
-    <p>കുട്ടികൾക്കും മുതിർന്നവർക്കും സ്വാഗതം.</p>
+    <h1>അസ്സലാമു അലൈക്കും!</h1>
+    <p>അറിവിലൂടെ ഇസ്ലാമിനെ അറിയാം</p>
+    <p>കുട്ടികൾക്കും മുതിർന്നവർക്കും ഇസ്ലാമിക വിജ്ഞാനത്തിന്റെ ലോകത്തേക്ക് സ്വാഗതം.</p>
+    <a href="#lessons">പഠനം ആരംഭിക്കാം</a>
 </section>
 
-<section class="cards" id="lessons">
+<section class="section" id="lessons">
+    <h2>നമ്മുടെ പഠനവിഭാഗങ്ങൾ</h2>
+    <p>ലളിതമായി ഇസ്ലാമിക വിജ്ഞാനം നേടാം.</p>
 
-    <div class="card">
-        <h3>📖 പ്രവാചകന്മാരുടെ ചരിത്രം</h3>
-        <p>പ്രവാചകന്മാരുടെ ജീവിതവും ചരിത്രവും പഠിക്കാം.</p>
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📖</div>
+            <h3>പ്രവാചകന്മാരുടെ ചരിത്രം</h3>
+            <p>പ്രവാചകന്മാരുടെ ജീവിതവും പ്രധാന സംഭവങ്ങളും പഠിക്കാം.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🕌</div>
+            <h3>ഈമാൻ കാര്യങ്ങൾ</h3>
+            <p>ഇസ്ലാമിക വിശ്വാസത്തിന്റെ അടിസ്ഥാന കാര്യങ്ങൾ അറിയാം.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">✨</div>
+            <h3>മലക്കുകൾ</h3>
+            <p>മലക്കുകളെക്കുറിച്ചുള്ള അടിസ്ഥാന അറിവുകൾ നേടാം.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>ഇസ്ലാമിക ചരിത്രം</h3>
+            <p>ഇസ്ലാമിന്റെ ചരിത്രത്തിലെ പ്രധാന സംഭവങ്ങൾ പഠിക്കാം.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⭐</div>
+            <h3>ഇസ്ലാമിക ക്വിസ്</h3>
+            <p>ചോദ്യങ്ങളിലൂടെ അറിവ് പരിശോധിക്കാം.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤲</div>
+            <h3>ദുആകളും ഹദീസുകളും</h3>
+            <p>ദൈനംദിന ജീവിതത്തിന് ആവശ്യമായ അറിവുകൾ നേടാം.</p>
+        </div>
+
     </div>
-
-    <div class="card">
-        <h3>🕌 ഇസ്ലാമിക വിശ്വാസം</h3>
-        <p>ഈമാനിന്റെ അടിസ്ഥാന കാര്യങ്ങൾ മനസ്സിലാക്കാം.</p>
-    </div>
-
-    <div class="card">
-        <h3>⭐ ഇസ്ലാമിക ക്വിസ്</h3>
-        <p>ചോദ്യങ്ങളിലൂടെ അറിവ് പരിശോധിക്കാം.</p>
-    </div>
-
 </section>
 
-<footer id="about">
-    <p>Islamic Learning © 2026</p>
+<section class="section about" id="about">
+    <h2>ഞങ്ങളെക്കുറിച്ച്</h2>
+    <p>
+        ഇസ്ലാമിക വിജ്ഞാനം എല്ലാവർക്കും ലളിതമായും
+        ആകർഷകമായും ലഭ്യമാക്കുക എന്നതാണ് ഞങ്ങളുടെ ലക്ഷ്യം.
+    </p>
+</section>
+
+<footer>
+    <h3>🌙 Islamic Learning</h3>
     <p>അറിവ് നേടാം, ജീവിതം നന്നാക്കാം.</p>
+    <p>© 2026 Islamic Learning. All Rights Reserved.</p>
 </footer>
 
 </body>
